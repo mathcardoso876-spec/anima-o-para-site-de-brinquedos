@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Toy Landing Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f6f8fc;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .background-square {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      opacity: 0.7;
+      border-radius: 6px;
+      animation: moveSquare linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes moveSquare {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #666;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #ff914d;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #ff7300;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    const colors = ["#FF914D", "#FFD700", "#FF4D6D", "#00C2FF", "#9D4EDD", "#2ECC71"];
+    const numSquares = 30;
+
+    for (let i = 0; i < numSquares; i++) {
+      const square = document.createElement("div");
+      square.classList.add("background-square");
+      square.style.background = colors[Math.floor(Math.random() * colors.length)];
+      square.style.left = `${Math.random() * 100}vw`;
+      square.style.top = `${Math.random() * -100}vh`;
+      square.style.width = `${15 + Math.random() * 20}px`;
+      square.style.height = square.style.width;
+      square.style.animationDuration = `${4 + Math.random() * 6}s`;
+      square.style.animationDelay = `${Math.random() * 5}s`;
+      document.body.appendChild(square);
+    }
+  </script>
+
+  <div class="container">
+    <h1>Learning Through Play</h1>
+    <p>Explore toys that teach with fun and creativity</p>
+    <button class="btn">View Products</button>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1606813903122-0c3d2da4a0a4?auto=format&fit=crop&w=600&q=80" alt="Educational Toy" />
+        <div class="card-content">
+          <h3 class="card-title">Educational Toy</h3>
+          <p class="card-desc">Helps develop logic and coordination.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581092334646-74b40a4fc31d?auto=format&fit=crop&w=600&q=80" alt="Interactive Robot" />
+        <div class="card-content">
+          <h3 class="card-title">Interactive Robot</h3>
+          <p class="card-desc">Teaches programming in a fun way.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1610386992200-22ac760274b1?auto=format&fit=crop&w=600&q=80" alt="Creative Puzzle" />
+        <div class="card-content">
+          <h3 class="card-title">Creative Puzzle</h3>
+          <p class="card-desc">Stimulates reasoning and spatial perception.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
